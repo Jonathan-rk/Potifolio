@@ -1,69 +1,85 @@
-// Função para enviar mensagem via WhatsApp (ESCOPO GLOBAL)
+// ============================================
+// JONATHAN RK - PORTFOLIO
+// Premium JavaScript Functionality
+// ============================================
+
+// WhatsApp Form Handler (Global Scope)
 function enviarWhatsApp(event) {
   event.preventDefault();
 
-  // Pega os valores dos campos
+  // Get form values
   const nome = document.getElementById("name").value;
   const email = document.getElementById("email").value;
   const assunto = document.getElementById("assunto").value;
   const mensagem = document.getElementById("message").value;
 
-  // Formata a mensagem para o WhatsApp
-  let texto = `Olá! Gostaria de solicitar um orçamento:\n\n`;
-  texto += `Nome: ${nome}\n`;
-  texto += `E-mail: ${email}\n`;
-  texto += `Assunto: ${assunto}\n\n`;
-  texto += `Descrição do Projeto: ${mensagem}`;
+  // Format message for WhatsApp
+  let texto = `🚀 *Nova Solicitação de Projeto*\n\n`;
+  texto += `👤 *Nome:* ${nome}\n`;
+  texto += `📧 *E-mail:* ${email}\n`;
+  texto += `📌 *Assunto:* ${assunto}\n\n`;
+  texto += `📝 *Descrição do Projeto:*\n${mensagem}`;
 
-  // Codifica a mensagem para URL
-  const textoCodedURl = encodeURIComponent(texto);
+  // Encode message for URL
+  const textoCodedURL = encodeURIComponent(texto);
 
-  // Número do WhatsApp
+  // WhatsApp number
   const numeroWhatsApp = "554799790495";
 
-  // Cria o link do WhatsApp
-  const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${textoCodedURl}`;
+  // Create WhatsApp link
+  const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${textoCodedURL}`;
 
-  // Altera o botão para "Enviando..."
+  // Update button state
   const submitBtn = document.querySelector('button[type="submit"]');
   const originalText = submitBtn.innerHTML;
-  submitBtn.innerHTML =
-    '<i class="fab fa-whatsapp"></i><span>Enviando...</span>';
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
   submitBtn.disabled = true;
 
-  // Abre o WhatsApp em uma nova aba
+  // Open WhatsApp in new tab
   window.open(linkWhatsApp, "_blank");
 
-  // Limpa o formulário e restaura o botão após um breve delay
+  // Reset form after delay
   setTimeout(() => {
     document.getElementById("contactForm").reset();
     submitBtn.innerHTML = originalText;
     submitBtn.disabled = false;
-  }, 1000);
+  }, 1500);
 
   return false;
 }
 
+// Main Application
 document.addEventListener("DOMContentLoaded", () => {
-  // Elementos DOM
+  // ===== DOM ELEMENTS =====
   const preloader = document.querySelector(".preloader");
   const header = document.querySelector(".header");
   const navMenu = document.querySelector(".nav-menu");
   const hamburger = document.querySelector(".hamburger");
   const navLinks = document.querySelectorAll(".nav-link");
-  const themeToggleBtn = document.getElementById("theme-toggle-btn");
-  const backToTopBtn = document.getElementById("backToTop");
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const portfolioItems = document.querySelectorAll(".portfolio-card");
 
-  // Inicializar Swiper para o portfólio
+  const backToTopBtn = document.getElementById("backToTop");
+
+  // ===== PRELOADER =====
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      preloader.classList.add("hide");
+      setTimeout(() => {
+        preloader.style.display = "none";
+        // Start animations after preloader
+        initAnimations();
+      }, 500);
+    }, 800);
+  });
+
+  // ===== SWIPER INITIALIZATION =====
   const portfolioSwiper = new Swiper(".portfolio-swiper", {
     slidesPerView: 1,
-    spaceBetween: 30,
+    spaceBetween: 24,
     loop: true,
     autoplay: {
       delay: 5000,
       disableOnInteraction: false,
+      pauseOnMouseEnter: true,
     },
     pagination: {
       el: ".swiper-pagination",
@@ -76,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       768: {
         slidesPerView: 2,
-        spaceBetween: 30,
+        spaceBetween: 24,
       },
       1024: {
         slidesPerView: 3,
@@ -85,48 +101,13 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   });
 
-  // Inicializar Swiper para os depoimentos
-  const testimonialsSwiper = new Swiper(".testimonials-swiper", {
-    slidesPerView: 1,
-    spaceBetween: 30,
-    loop: true,
-    autoplay: {
-      delay: 8000,
-      disableOnInteraction: false,
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    breakpoints: {
-      768: {
-        slidesPerView: 2,
-        spaceBetween: 30,
-      },
-      1024: {
-        slidesPerView: 3,
-        spaceBetween: 30,
-      },
-    },
-  });
-
-  // Remover preloader após carregamento
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      preloader.classList.add("hide");
-      setTimeout(() => {
-        preloader.style.display = "none";
-      }, 300);
-    }, 500);
-  });
-
-  // Alternar menu mobile
+  // ===== MOBILE MENU =====
   hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("active");
     navMenu.classList.toggle("active");
   });
 
-  // Fechar menu ao clicar em um link
+  // Close menu on link click
   navLinks.forEach((link) => {
     link.addEventListener("click", () => {
       hamburger.classList.remove("active");
@@ -134,43 +115,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Alternar tema claro/escuro
-  themeToggleBtn.addEventListener("click", () => {
-    if (document.body.getAttribute("data-theme") === "dark") {
-      document.body.removeAttribute("data-theme");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.body.setAttribute("data-theme", "dark");
-      localStorage.setItem("theme", "dark");
-    }
-  });
 
-  // Verificar tema salvo
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme === "dark") {
-    document.body.setAttribute("data-theme", "dark");
-  }
 
-  // Header fixo ao rolar
+  // ===== SCROLL EFFECTS =====
   window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
+    const scrollY = window.scrollY;
+
+    // Header scroll effect
+    if (scrollY > 50) {
       header.classList.add("scrolled");
     } else {
       header.classList.remove("scrolled");
     }
 
-    // Mostrar/ocultar botão "voltar ao topo"
-    if (window.scrollY > 500) {
+    // Back to top button
+    if (scrollY > 500) {
       backToTopBtn.classList.add("active");
     } else {
       backToTopBtn.classList.remove("active");
     }
 
-    // Ativar link de navegação com base na seção visível
+    // Update active nav link
     updateActiveNavLink();
   });
 
-  // Voltar ao topo
+  // Back to top click
   backToTopBtn.addEventListener("click", (e) => {
     e.preventDefault();
     window.scrollTo({
@@ -179,10 +148,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Atualizar link ativo no menu
+  // ===== ACTIVE NAV LINK =====
   function updateActiveNavLink() {
     const sections = document.querySelectorAll("section[id]");
-    const scrollPosition = window.scrollY + 100;
+    const scrollPosition = window.scrollY + 150;
 
     sections.forEach((section) => {
       const sectionTop = section.offsetTop;
@@ -203,167 +172,355 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Filtro de portfólio
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      // Remover classe ativa de todos os botões
-      filterBtns.forEach((btn) => btn.classList.remove("active"));
-      // Adicionar classe ativa ao botão clicado
-      btn.classList.add("active");
+  // ===== TYPING EFFECT =====
+  function initTypingEffect() {
+    const typingElement = document.querySelector(".typing-text");
+    if (!typingElement) return;
 
-      const filterValue = btn.getAttribute("data-filter");
+    const phrases = [
+      "React & TypeScript",
+      "interfaces modernas",
+      "código limpo",
+      "experiências incríveis",
+      "aplicações performáticas",
+    ];
 
-      // Filtrar itens do portfólio
-      portfolioItems.forEach((item) => {
-        if (
-          filterValue === "all" ||
-          item.getAttribute("data-category") === filterValue
-        ) {
-          item.style.display = "block";
-          setTimeout(() => {
-            item.style.opacity = "1";
-            item.style.transform = "scale(1)";
-          }, 100);
-        } else {
-          item.style.opacity = "0";
-          item.style.transform = "scale(0.8)";
-          setTimeout(() => {
-            item.style.display = "none";
-          }, 300);
-        }
-      });
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 100;
 
-      // Atualizar o Swiper após filtrar
-      portfolioSwiper.update();
-    });
-  });
+    function type() {
+      const currentPhrase = phrases[phraseIndex];
 
-  // Inicialização do formulário
-  const contactForm = document.getElementById("contactForm");
-  if (contactForm) {
-    contactForm.setAttribute("onsubmit", "return enviarWhatsApp(event)");
+      if (isDeleting) {
+        typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+        typingSpeed = 50;
+      } else {
+        typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+        typingSpeed = 100;
+      }
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        isDeleting = true;
+        typingSpeed = 2000; // Pause at end
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typingSpeed = 500; // Pause before next phrase
+      }
+
+      setTimeout(type, typingSpeed);
+    }
+
+    // Start typing after a delay
+    setTimeout(type, 1500);
   }
 
-  // Animações ao rolar (Intersection Observer)
-  const animateOnScroll = () => {
-    const elements = document.querySelectorAll(
-      ".fade-in, .fade-up, .fade-right"
+  // ===== COUNTER ANIMATION =====
+  function initCounterAnimation() {
+    const statNumbers = document.querySelectorAll(".stat-number");
+    if (!statNumbers.length) return;
+
+    const observerOptions = {
+      threshold: 0.5,
+      rootMargin: "0px",
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+          const targetValue = parseInt(target.getAttribute("data-target"));
+          animateCounter(target, targetValue);
+          counterObserver.unobserve(target);
+        }
+      });
+    }, observerOptions);
+
+    statNumbers.forEach((stat) => {
+      counterObserver.observe(stat);
+    });
+  }
+
+  function animateCounter(element, target) {
+    let current = 0;
+    const increment = target / 50; // 50 steps
+    const duration = 2000; // 2 seconds
+    const stepTime = duration / 50;
+
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        element.textContent = target + "+";
+        clearInterval(timer);
+      } else {
+        element.textContent = Math.floor(current) + "+";
+      }
+    }, stepTime);
+  }
+
+  // ===== SCROLL ANIMATIONS =====
+  function initScrollAnimations() {
+    const animatedElements = document.querySelectorAll(
+      ".service-card, .portfolio-card, .about-image, .about-text, .contact-info, .contact-form, .trabalho-card"
     );
 
-    const observer = new IntersectionObserver(
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px",
+    };
+
+    const animationObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          animationObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    animatedElements.forEach((element, index) => {
+      element.classList.add("fade-up");
+      element.style.transitionDelay = `${index * 0.1}s`;
+      animationObserver.observe(element);
+    });
+  }
+
+  // ===== FLOATING ICONS ANIMATION =====
+  function initFloatingIcons() {
+    const floatingIcons = document.querySelectorAll(".floating-icon");
+    
+    floatingIcons.forEach((icon, index) => {
+      // Random initial delay
+      icon.style.animationDelay = `${index * 1.5}s`;
+    });
+  }
+
+  // ===== PARALLAX EFFECT (subtle) =====
+  function initParallax() {
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      if (scrollY < window.innerHeight) {
+        const parallaxElements = hero.querySelectorAll(".floating-icon");
+        parallaxElements.forEach((el, index) => {
+          const speed = 0.1 + index * 0.05;
+          el.style.transform = `translateY(${scrollY * speed}px)`;
+        });
+      }
+    });
+  }
+
+  // ===== SMOOTH REVEAL FOR SECTIONS =====
+  function initSectionReveal() {
+    const sections = document.querySelectorAll(".section");
+    
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            entry.target.classList.add("section-visible");
           }
         });
       },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px",
-      }
+      { threshold: 0.1 }
     );
 
-    elements.forEach((element) => {
-      observer.observe(element);
+    sections.forEach((section) => {
+      sectionObserver.observe(section);
     });
-  };
+  }
 
-  // Adicionar classes de animação aos elementos
-  const setupAnimations = () => {
-    // Seção Sobre
-    document.querySelector(".about-image").classList.add("fade-right");
-    document.querySelector(".about-text").classList.add("fade-up");
+  // ===== INITIALIZE ALL ANIMATIONS =====
+  function initAnimations() {
+    initTypingEffect();
+    initCounterAnimation();
+    initScrollAnimations();
+    initFloatingIcons();
+    initParallax();
+    initSectionReveal();
+  }
 
-    // Seção Serviços
-    document.querySelectorAll(".service-card").forEach((card, index) => {
-      card.classList.add("fade-up");
-      card.style.animationDelay = `${index * 0.1}s`;
+  // ===== FORM VALIDATION ENHANCEMENT =====
+  const formInputs = document.querySelectorAll(".form-group input, .form-group textarea");
+  
+  formInputs.forEach((input) => {
+    input.addEventListener("focus", () => {
+      input.parentElement.classList.add("focused");
     });
-
-    // Seção Portfólio
-    document.querySelectorAll(".portfolio-card").forEach((item, index) => {
-      item.classList.add("fade-in");
-      item.style.animationDelay = `${index * 0.1}s`;
-    });
-
-    // Seção Depoimentos
-    document.querySelectorAll(".testimonial-card").forEach((item, index) => {
-      item.classList.add("fade-in");
-      item.style.animationDelay = `${index * 0.1}s`;
-    });
-
-    // Seção Como eu Trabalho
-    document.querySelectorAll(".trabalho-card").forEach((card, index) => {
-      card.classList.add("fade-up");
-      card.style.animationDelay = `${index * 0.1}s`;
-    });
-
-    // Seção Contato
-    document.querySelector(".contact-info").classList.add("fade-right");
-    document.querySelector(".contact-form").classList.add("fade-up");
-  };
-
-  // Inicializar animações
-  setupAnimations();
-  animateOnScroll();
-
-  // Adicionar estilos CSS para animações
-  const addAnimationStyles = () => {
-    const style = document.createElement("style");
-    style.textContent = `
-            .fade-in, .fade-up, .fade-right {
-                opacity: 0;
-                transition: opacity 0.6s ease, transform 0.6s ease;
-            }
-            
-            .fade-up {
-                transform: translateY(30px);
-            }
-            
-            .fade-right {
-                transform: translateX(30px);
-            }
-            
-            .fade-in.visible, .fade-up.visible, .fade-right.visible {
-                opacity: 1;
-                transform: translate(0);
-            }
-        `;
-    document.head.appendChild(style);
-  };
-
-  addAnimationStyles();
-
-  // Animação de digitação para o título principal
-  const typeWriter = () => {
-    const titleElement = document.querySelector(".hero-content h1 span");
-    if (!titleElement) return;
-
-    const text = titleElement.textContent;
-    titleElement.textContent = "";
-    titleElement.style.borderRight = "0.1em solid var(--primary-color)";
-
-    let i = 0;
-    const speed = 100; // velocidade da digitação em ms
-
-    function type() {
-      if (i < text.length) {
-        titleElement.textContent += text.charAt(i);
-        i++;
-        setTimeout(type, speed);
-      } else {
-        // Remover cursor após digitação
-        setTimeout(() => {
-          titleElement.style.borderRight = "none";
-        }, 1000);
+    
+    input.addEventListener("blur", () => {
+      if (!input.value) {
+        input.parentElement.classList.remove("focused");
       }
+    });
+    
+    // Add validation styling
+    input.addEventListener("input", () => {
+      if (input.validity.valid && input.value) {
+        input.style.borderColor = "#10b981"; // Success green
+      } else if (!input.validity.valid && input.value) {
+        input.style.borderColor = "#ef4444"; // Error red
+      } else {
+        input.style.borderColor = ""; // Reset to default
+      }
+    });
+  });
+
+  // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute("href");
+      if (targetId === "#") return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    });
+  });
+
+  // ===== LAZY LOADING FOR IMAGES =====
+  function initLazyLoading() {
+    const images = document.querySelectorAll("img[data-src]");
+    
+    const imageObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          img.src = img.dataset.src;
+          img.removeAttribute("data-src");
+          imageObserver.unobserve(img);
+        }
+      });
+    });
+
+    images.forEach((img) => {
+      imageObserver.observe(img);
+    });
+  }
+
+  initLazyLoading();
+
+  // ===== KEYBOARD NAVIGATION =====
+  document.addEventListener("keydown", (e) => {
+    // ESC closes mobile menu
+    if (e.key === "Escape") {
+      hamburger.classList.remove("active");
+      navMenu.classList.remove("active");
     }
+  });
 
-    setTimeout(type, 1000);
-  };
+  // ===== PERFORMANCE: Debounce scroll events =====
+  let scrollTimeout;
+  const originalScrollHandler = window.onscroll;
+  
+  window.addEventListener("scroll", () => {
+    if (scrollTimeout) {
+      window.cancelAnimationFrame(scrollTimeout);
+    }
+    scrollTimeout = window.requestAnimationFrame(() => {
+      // Scroll handling is already optimized above
+    });
+  });
+  // ===== DRAGGABLE ICONS =====
+  function initDraggableIcons() {
+    const icons = document.querySelectorAll(".tech-icon");
 
-  // Iniciar animação de digitação após preloader
-  setTimeout(typeWriter, 1000);
+    icons.forEach((icon) => {
+      let isDragging = false;
+      let startX, startY, initialLeft, initialTop;
+
+      const onStart = (e) => {
+        // Prevent default only for mouse events to avoid blocking scroll on touch
+        if (e.type === "mousedown") e.preventDefault();
+        
+        isDragging = true;
+        icon.classList.add("is-dragging");
+
+        const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
+
+        startX = clientX;
+        startY = clientY;
+
+        const rect = icon.getBoundingClientRect();
+        const parentRect = icon.offsetParent.getBoundingClientRect();
+        
+        initialLeft = rect.left - parentRect.left;
+        initialTop = rect.top - parentRect.top;
+
+        document.addEventListener(e.type.includes("touch") ? "touchmove" : "mousemove", onMove, { passive: false });
+        document.addEventListener(e.type.includes("touch") ? "touchend" : "mouseup", onEnd);
+      };
+
+      const onMove = (e) => {
+        if (!isDragging) return;
+        
+        // Prevent scroll when dragging on touch devices
+        if (e.cancelable) e.preventDefault();
+
+        const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
+
+        const deltaX = clientX - startX;
+        const deltaY = clientY - startY;
+
+        icon.style.left = `${initialLeft + deltaX}px`;
+        icon.style.top = `${initialTop + deltaY}px`;
+      };
+
+      const onEnd = () => {
+        isDragging = false;
+        icon.classList.remove("is-dragging");
+
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onEnd);
+        document.removeEventListener("touchmove", onMove);
+        document.removeEventListener("touchend", onEnd);
+      };
+
+      icon.addEventListener("mousedown", onStart);
+      icon.addEventListener("touchstart", onStart, { passive: true });
+    });
+  }
+
+  initDraggableIcons();
 });
+
+// ===== ADD DYNAMIC STYLES =====
+const dynamicStyles = document.createElement("style");
+dynamicStyles.textContent = `
+  /* Section visibility animation */
+  .section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .section.section-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Form group focus state */
+  .form-group.focused label {
+    color: var(--primary);
+  }
+  
+  /* Hero sections never hidden */
+  .hero {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+`;
+document.head.appendChild(dynamicStyles);
