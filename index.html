@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,14 +7,15 @@
       name="google-site-verification"
       content="OqdDEYvYLE2xq3JZ_BuGBVI5Qb0cXMcOHaMyvznxdgE"
     />
-    <title>Jonathan RK | Desenvolvedor Front-end | Portfolio</title>
+    <title data-i18n="title">Jonathan RK | Full-stack Developer | Portfolio</title>
     <meta
       name="description"
-      content="Jonathan Redmerski Kalinoski - Desenvolvedor Front-end com 2+ anos de experiência em React, TypeScript e UI/UX. Aberto a oportunidades CLT/PJ. Veja meus projetos e entre em contato."
+      data-i18n-content="description"
+      content="Jonathan Redmerski Kalinoski - Full-stack Developer with 2+ years of experience in React, TypeScript, Node.js, and databases. Open to opportunities. Check my projects and get in touch."
     />
     <meta
       name="keywords"
-      content="desenvolvedor front-end, react developer, typescript, javascript, UI/UX designer, vaga desenvolvedor, programador Joinville, portfolio desenvolvedor, frontend developer"
+      content="desenvolvedor full-stack, desenvolvedor front-end, desenvolvedor back-end, react developer, node.js, typescript, javascript, UI/UX designer, vaga desenvolvedor, programador Joinville, portfolio desenvolvedor, frontend developer"
     />
     <meta name="author" content="Jonathan Redmerski Kalinoski" />
     <meta name="robots" content="index, follow" />
@@ -24,10 +25,10 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jonathan RK | Desenvolvedor Front-end" />
+    <meta property="og:title" content="Jonathan RK | Desenvolvedor Full-stack" />
     <meta
       property="og:description"
-      content="Desenvolvedor Front-end com experiência em React, TypeScript e UI/UX. Confira meus projetos e entre em contato."
+      content="Desenvolvedor Full-stack com experiência em React, TypeScript, Node.js e banco de dados. Confira meus projetos e entre em contato."
     />
     <meta property="og:url" content="https://jonathanrk.netlify.app/" />
     <meta
@@ -37,10 +38,10 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jonathan RK | Desenvolvedor Front-end" />
+    <meta name="twitter:title" content="Jonathan RK | Desenvolvedor Full-stack" />
     <meta
       name="twitter:description"
-      content="Desenvolvedor Front-end com experiência em React, TypeScript e UI/UX. Confira meus projetos."
+      content="Desenvolvedor Full-stack com experiência em React, TypeScript, Node.js e banco de dados. Confira meus projetos."
     />
     <meta
       name="twitter:image"
@@ -88,32 +89,35 @@
         <nav class="navbar">
           <ul class="nav-menu">
             <li class="nav-item">
-              <a href="#home" class="nav-link active">Início</a>
+              <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
             </li>
             <li class="nav-item">
-              <a href="#about" class="nav-link">Sobre</a>
+              <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
             </li>
             <li class="nav-item">
-              <a href="#skills" class="nav-link">Skills</a>
+              <a href="#skills" class="nav-link" data-i18n="nav_skills">Skills</a>
             </li>
             <li class="nav-item">
-              <a href="#saas" class="nav-link">Meus SaaS</a>
+              <a href="#saas" class="nav-link" data-i18n="nav_saas">My SaaS</a>
             </li>
             <li class="nav-item">
-              <a href="#portfolio" class="nav-link">Estudos</a>
+              <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">Studies</a>
             </li>
             <li class="nav-item">
-              <a href="#experience" class="nav-link">Jornada</a>
+              <a href="#experience" class="nav-link" data-i18n="nav_experience">Journey</a>
             </li>
             <li class="nav-item">
-              <a href="#contato" class="nav-link">Contato</a>
+              <a href="#contato" class="nav-link" data-i18n="nav_contact">Contact</a>
             </li>
           </ul>
 
-          <div class="hamburger">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
+          <div class="nav-actions" style="display: flex; align-items: center; gap: 1rem; margin-left: 2rem;">
+            <button id="lang-toggle" class="btn btn-outline btn-sm lang-btn" style="min-width: 60px; padding: 0.4rem 0.8rem;">PT-BR</button>
+            <div class="hamburger">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
           </div>
         </nav>
       </div>
@@ -123,46 +127,48 @@
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
-          <div class="hero-badge hero-badge-hiring">
+          <div class="hero-badge hero-badge-hiring" data-i18n="hero_badge">
             <i class="fas fa-briefcase"></i>
-            <span>Aberto a oportunidades CLT/PJ</span>
+            <span>Open to opportunities</span>
           </div>
           
-          <h1>Olá, eu sou<br/><span>Jonathan RK</span></h1>
+          <h1>
+            <span data-i18n="hero_greet">Hi, I am</span><br/>
+            <span>Jonathan RK</span>
+          </h1>
           
-          <p class="hero-subtitle">
-            <strong>Desenvolvedor Front-end</strong> especializado em 
-            <span class="typing-text">React & TypeScript</span>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Full-stack Developer specialized in <strong>clean code</strong>
           </p>
           
-          <p class="hero-description">
-            Crio interfaces modernas, performáticas e acessíveis. 
-            Apaixonado por transformar designs em código limpo e experiências incríveis para o usuário.
+          <p class="hero-description" data-i18n="hero_description">
+            I create modern, performant, and accessible interfaces. 
+            Passionate about turning designs into clean code and amazing user experiences.
           </p>
           
           <div class="hero-stats">
             <div class="stat-item">
               <span class="stat-number" data-target="2">0</span>
-              <span class="stat-label">Anos Estudando</span>
+              <span class="stat-label" data-i18n="hero_stat_years">Years Studying</span>
             </div>
             <div class="stat-item">
               <span class="stat-number" data-target="10">0</span>
-              <span class="stat-label">Projetos Pessoais</span>
+              <span class="stat-label" data-i18n="hero_stat_projects">Personal Projects</span>
             </div>
             <div class="stat-item">
               <span class="stat-number" data-target="10">0</span>
-              <span class="stat-label">Tecnologias</span>
+              <span class="stat-label" data-i18n="hero_stat_techs">Technologies</span>
             </div>
           </div>
           
           <div class="hero-buttons">
-            <a href="#portfolio" class="btn btn-primary">
+            <a href="#portfolio" class="btn btn-primary" data-i18n="hero_btn_projects">
               <i class="fas fa-code"></i>
-              Ver Projetos
+              View Projects
             </a>
-            <a href="#contato" class="btn btn-outline">
+            <a href="#contato" class="btn btn-outline" data-i18n="hero_btn_contact">
               <i class="fas fa-paper-plane"></i>
-              Entre em Contato
+              Get in Touch
             </a>
           </div>
           
@@ -172,7 +178,8 @@
               target="_blank"
               rel="noopener"
               aria-label="LinkedIn"
-              title="Conecte no LinkedIn"
+              data-i18n-title="hero_social_linkedin"
+              title="Connect on LinkedIn"
             >
               <i class="fab fa-linkedin-in"></i>
             </a>
@@ -181,7 +188,8 @@
               target="_blank"
               rel="noopener"
               aria-label="GitHub"
-              title="Veja meu código no GitHub"
+              data-i18n-title="hero_social_github"
+              title="Check my code on GitHub"
             >
               <i class="fab fa-github"></i>
             </a>
@@ -219,8 +227,8 @@
     <section class="about section" id="about">
       <div class="container">
         <div class="section-header">
-          <h2>Sobre <span class="gradient-text">Mim</span></h2>
-          <p>Conheça minha trajetória e o que me motiva como desenvolvedor</p>
+          <h2><span data-i18n="about_title">About</span> <span class="gradient-text" data-i18n="about_span">Me</span></h2>
+          <p data-i18n="about_subtitle">Get to know my journey and what motivates me as a developer</p>
         </div>
         
         <div class="about-content">
@@ -232,41 +240,41 @@
               />
             </div>
             <div class="experience-badge">
-              <span>2+</span>
-              <p>Anos Dev</p>
+              <span data-i18n="about_exp_badge_num">2+</span>
+              <p data-i18n="about_exp_badge_text">Years Dev</p>
             </div>
           </div>
           
           <div class="about-text">
-            <h3>Desenvolvedor Front-end em Joinville, SC</h3>
-            <p>
-              Olá! Sou o <strong>Jonathan Redmerski Kalinoski</strong>, desenvolvedor front-end 
-              com foco em <strong>React, TypeScript e UI/UX</strong>. Tenho 2+ anos estudando 
-              e praticando desenvolvimento web através de projetos pessoais.
+            <h3 data-i18n="about_heading">Full-stack Developer in Joinville, SC</h3>
+            <p data-i18n="about_desc_1">
+              Hi! I'm <strong>Jonathan Redmerski Kalinoski</strong>, a full-stack developer 
+              focused on <strong>React, Node.js, TypeScript and UI/UX</strong>. I have 2+ years of studying 
+              and practicing web development through personal projects.
             </p>
-            <p>
-              Sou apaixonado por código limpo, boas práticas e por criar produtos que 
-              realmente façam diferença. Busco constantemente aprender novas tecnologias 
-              e metodologias para me manter atualizado no mercado.
+            <p data-i18n="about_desc_2">
+              I'm passionate about clean code, best practices and by creating products that 
+              really make a difference. I seek to constantly learn new technologies 
+              and methodologies to keep me updated in the market.
             </p>
-            <p>
-              <strong>Estou em busca da minha primeira oportunidade profissional</strong> em uma empresa 
-              onde eu possa aplicar o que aprendi, crescer como desenvolvedor e fazer parte 
-              de um time que valoriza qualidade e inovação.
+            <p data-i18n="about_desc_3">
+              <strong>I am looking for my first professional opportunity</strong> in a company 
+              where I can apply what I learned, grow as a developer and be part 
+              of a team that values quality and innovation.
             </p>
             
             <div class="about-highlights">
               <div class="highlight-item">
                 <i class="fas fa-map-marker-alt"></i>
-                <span>Joinville, SC (Remoto ou Híbrido)</span>
+                <span data-i18n="about_high_loc">Joinville, SC (Remote or Hybrid)</span>
               </div>
               <div class="highlight-item">
                 <i class="fas fa-briefcase"></i>
-                <span>Disponível para CLT ou PJ</span>
+                <span data-i18n="about_high_reg">Available for Full-time or Freelance</span>
               </div>
               <div class="highlight-item">
                 <i class="fas fa-clock"></i>
-                <span>Disponibilidade imediata</span>
+                <span data-i18n="about_high_ava">Immediate availability</span>
               </div>
             </div>
             
@@ -276,9 +284,10 @@
                 target="_blank"
                 rel="noopener"
                 class="btn btn-primary"
+                data-i18n="about_btn_linkedin"
               >
                 <i class="fab fa-linkedin-in"></i>
-                Conectar no LinkedIn
+                Connect on LinkedIn
               </a>
             </div>
           </div>
@@ -290,14 +299,14 @@
     <section class="skills-section section" id="skills">
       <div class="container">
         <div class="section-header">
-          <h2>Minhas <span class="gradient-text">Skills</span></h2>
-          <p>Tecnologias e ferramentas que domino e utilizo no dia a dia</p>
+          <h2><span data-i18n="skills_title">My</span> <span class="gradient-text" data-i18n="skills_span">Skills</span></h2>
+          <p data-i18n="skills_subtitle">Technologies and tools I master and use daily</p>
         </div>
         
         <div class="skills-grid">
           <!-- Frontend -->
           <div class="skill-category">
-            <h3><i class="fas fa-code"></i> Front-end</h3>
+            <h3 data-i18n="skills_cat_front"><i class="fas fa-code"></i> Front-end</h3>
             <div class="skill-items">
               <div class="skill-item">
                 <div class="skill-icon"><i class="fab fa-html5"></i></div>
@@ -324,7 +333,7 @@
           
           <!-- Backend & Database -->
           <div class="skill-category">
-            <h3><i class="fas fa-server"></i> Back-end & Banco de Dados</h3>
+            <h3 data-i18n="skills_cat_back"><i class="fas fa-server"></i> Back-end & Databases</h3>
             <div class="skill-items">
               <div class="skill-item">
                 <div class="skill-icon"><i class="fab fa-node-js"></i></div>
@@ -347,7 +356,7 @@
           
           <!-- Tools & Design -->
           <div class="skill-category">
-            <h3><i class="fas fa-tools"></i> Ferramentas & Design</h3>
+            <h3 data-i18n="skills_cat_tools"><i class="fas fa-tools"></i> Tools & Design</h3>
             <div class="skill-items">
               <div class="skill-item">
                 <div class="skill-icon"><i class="fab fa-figma"></i></div>
@@ -370,15 +379,15 @@
           
           <!-- Soft Skills -->
           <div class="skill-category soft-skills">
-            <h3><i class="fas fa-users"></i> Soft Skills</h3>
+            <h3 data-i18n="skills_cat_soft"><i class="fas fa-users"></i> Soft Skills</h3>
             <div class="skill-tags">
-              <span class="skill-tag">Trabalho em equipe</span>
-              <span class="skill-tag">Comunicação clara</span>
-              <span class="skill-tag">Resolução de problemas</span>
-              <span class="skill-tag">Autodidata</span>
-              <span class="skill-tag">Proatividade</span>
-              <span class="skill-tag">Entrega de resultados</span>
-              <span class="skill-tag">Inglês técnico</span>
+              <span class="skill-tag" data-i18n="soft_tag_team">Teamwork</span>
+              <span class="skill-tag" data-i18n="soft_tag_comm">Clear communication</span>
+              <span class="skill-tag" data-i18n="soft_tag_prob">Problem solving</span>
+              <span class="skill-tag" data-i18n="soft_tag_auto">Self-taught</span>
+              <span class="skill-tag" data-i18n="soft_tag_proa">Proactivity</span>
+              <span class="skill-tag" data-i18n="soft_tag_res">Result delivery</span>
+              <span class="skill-tag" data-i18n="soft_tag_eng">Technical English</span>
             </div>
           </div>
         </div>
@@ -389,8 +398,8 @@
     <section class="saas-section section" id="saas">
       <div class="container">
         <div class="section-header">
-          <h2>Meus <span class="gradient-text">SaaS</span></h2>
-          <p>Sistemas robustos desenvolvidos em colaboração com foco em soluções reais</p>
+          <h2><span data-i18n="saas_title">My</span> <span class="gradient-text" data-i18n="saas_span">SaaS</span></h2>
+          <p data-i18n="saas_subtitle">Robust systems developed in collaboration with a focus on real solutions</p>
         </div>
 
         <div class="saas-grid">
@@ -402,14 +411,14 @@
             <div class="saas-card-content">
               <span class="portfolio-category">SaaS • Colaborativo (+1)</span>
               <h3>Ordemo</h3>
-              <p>
-                Um sistema completo de agendamento e gestão para prestadores de serviços. 
-                Foco em automação, facilidade de uso e experiência premium. 
+              <p data-i18n="saas_ordemo_desc">
+                A complete scheduling and management system for service providers. 
+                Focus on automation, ease of use, and premium experience. 
               </p>
               <div class="portfolio-links">
-                <a href="https://ordemo.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <a href="https://ordemo.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="saas_btn_view">
                   <i class="fas fa-external-link-alt"></i>
-                  Ver Projeto
+                  View Project
                 </a>
               </div>
             </div>
@@ -423,14 +432,14 @@
             <div class="saas-card-content">
               <span class="portfolio-category">SaaS • Colaborativo (+1)</span>
               <h3>Chamou</h3>
-              <p>
-                Plataforma moderna de conexão e chamadas de serviços, otimizada para 
-                performance e escalabilidade técnica para conectar empresas com freelancers.
+              <p data-i18n="saas_chamou_desc">
+                Modern platform for connection and service calls, optimized for 
+                performance and technical scalability to connect companies with freelancers.
               </p>
               <div class="portfolio-links">
-                <a href="https://chamou-preview.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <a href="https://chamou-preview.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="saas_btn_view">
                   <i class="fas fa-external-link-alt"></i>
-                  Ver Projeto
+                  View Project
                 </a>
               </div>
             </div>
@@ -443,8 +452,8 @@
     <section class="portfolio section" id="portfolio">
       <div class="container">
         <div class="section-header">
-          <h2>Estudos <span class="gradient-text">& Prática</span></h2>
-          <p>Projetos desenvolvidos para aprimoramento técnico e exploração de novas tecnologias</p>
+          <h2><span data-i18n="portfolio_title">Studies</span> <span class="gradient-text" data-i18n="portfolio_span">& Practice</span></h2>
+          <p data-i18n="portfolio_subtitle">Projects developed for technical improvement and exploration of new technologies</p>
         </div>
 
         <!-- Swiper Carrossel -->
@@ -461,9 +470,9 @@
               <div class="portfolio-card-content">
                 <span class="portfolio-category">React • CSS Modules</span>
                 <h3>Design Fusion</h3>
-                <p class="portfolio-description">
-                  Projeto de estudo de redesign para site corporativo. 
-                  Exploração de UX, performance e SEO moderno com React.
+                <p class="portfolio-description" data-i18n="portfolio_item_1_desc">
+                  Redesign study project for a corporate site. 
+                  Exploration of UX, performance and modern SEO exploration with React.
                 </p>
                 <div class="portfolio-links">
                   <a
@@ -471,18 +480,10 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_demo"
                   >
                     <i class="fas fa-external-link-alt"></i>
                     Demo
-                  </a>
-                  <a
-                    href="https://github.com/Jonathan-rk"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn-outline btn-sm"
-                  >
-                    <i class="fab fa-github"></i>
-                    Código
                   </a>
                 </div>
               </div>
@@ -496,9 +497,9 @@
               <div class="portfolio-card-content">
                 <span class="portfolio-category">JavaScript • UI/UX</span>
                 <h3>Coffee Craft</h3>
-                <p class="portfolio-description">
-                  Protótipo de e-commerce para cafeteria gourmet. 
-                  Prática de manipulação de DOM e lógica de pedidos.
+                <p class="portfolio-description" data-i18n="portfolio_item_2_desc">
+                  E-commerce prototype for a gourmet coffee shop. 
+                  DOM manipulation and order logic practice.
                 </p>
                 <div class="portfolio-links">
                   <a
@@ -506,6 +507,7 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_demo"
                   >
                     <i class="fas fa-external-link-alt"></i>
                     Demo
@@ -515,9 +517,10 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_code"
                   >
                     <i class="fab fa-github"></i>
-                    Código
+                    Code
                   </a>
                 </div>
               </div>
@@ -534,9 +537,9 @@
               <div class="portfolio-card-content">
                 <span class="portfolio-category">HTML • CSS • JavaScript</span>
                 <h3>Sabor Natural</h3>
-                <p class="portfolio-description">
-                  Projeto para prática de CRUD e lógica de busca. 
-                  Plataforma para gerenciamento de receitas e ingredientes.
+                <p class="portfolio-description" data-i18n="portfolio_item_3_desc">
+                  Project for CRUD and search logic practice. 
+                  Platform for recipe and ingredient management.
                 </p>
                 <div class="portfolio-links">
                   <a
@@ -544,6 +547,7 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_demo"
                   >
                     <i class="fas fa-external-link-alt"></i>
                     Demo
@@ -553,9 +557,10 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_code"
                   >
                     <i class="fab fa-github"></i>
-                    Código
+                    Code
                   </a>
                 </div>
               </div>
@@ -572,9 +577,9 @@
               <div class="portfolio-card-content">
                 <span class="portfolio-category">Landing Page • SEO</span>
                 <h3>Solida Construção</h3>
-                <p class="portfolio-description">
-                  Estudo de Landing Page institucional fictícia. 
-                  Otimização de conversão e estrutura semântica avançada.
+                <p class="portfolio-description" data-i18n="portfolio_item_4_desc">
+                  Institutional Landing Page study. 
+                  Conversion optimization and advanced semantic structure.
                 </p>
                 <div class="portfolio-links">
                   <a
@@ -582,6 +587,7 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_demo"
                   >
                     <i class="fas fa-external-link-alt"></i>
                     Demo
@@ -591,9 +597,10 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_code"
                   >
                     <i class="fab fa-github"></i>
-                    Código
+                    Code
                   </a>
                 </div>
               </div>
@@ -608,11 +615,11 @@
                 />
               </div>
               <div class="portfolio-card-content">
-                <span class="portfolio-category">Design Responsivo</span>
+                <span class="portfolio-category" data-i18n="portfolio_cat_responsive">Responsive Design</span>
                 <h3>Corte Fino</h3>
-                <p class="portfolio-description">
-                  Projeto pessoal de Landing Page para barbearia. 
-                  Foco em design responsivo e componentes modernos.
+                <p class="portfolio-description" data-i18n="portfolio_item_5_desc">
+                  Personal Landing Page project for a barbershop. 
+                  Focus on responsive design and modern components.
                 </p>
                 <div class="portfolio-links">
                   <a
@@ -620,6 +627,7 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_demo"
                   >
                     <i class="fas fa-external-link-alt"></i>
                     Demo
@@ -629,9 +637,10 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_code"
                   >
                     <i class="fab fa-github"></i>
-                    Código
+                    Code
                   </a>
                 </div>
               </div>
@@ -646,11 +655,11 @@
                 />
               </div>
               <div class="portfolio-card-content">
-                <span class="portfolio-category">Design Criativo</span>
+                <span class="portfolio-category" data-i18n="portfolio_cat_creative">Creative Design</span>
                 <h3>Taverna Medieval</h3>
-                <p class="portfolio-description">
-                  Estudo de design criativo para site temático. 
-                  Exploração de interfaces imersivas e elementos personalizados.
+                <p class="portfolio-description" data-i18n="portfolio_item_6_desc">
+                  Creative design study for a themed site. 
+                  Exploration of immersive interfaces and custom elements.
                 </p>
                 <div class="portfolio-links">
                   <a
@@ -658,6 +667,7 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_demo"
                   >
                     <i class="fas fa-external-link-alt"></i>
                     Demo
@@ -667,27 +677,16 @@
                     target="_blank"
                     rel="noopener"
                     class="btn btn-outline btn-sm"
+                    data-i18n="portfolio_btn_code"
                   >
                     <i class="fab fa-github"></i>
-                    Código
+                    Code
                   </a>
                 </div>
               </div>
             </div>
           </div>
           <div class="swiper-pagination"></div>
-        </div>
-        
-        <div class="portfolio-cta">
-          <a
-            href="https://github.com/Jonathan-rk"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-primary"
-          >
-            <i class="fab fa-github"></i>
-            Ver mais projetos no GitHub
-          </a>
         </div>
       </div>
     </section>
@@ -696,29 +695,29 @@
     <section id="experience" class="section experience-section">
       <div class="container">
         <div class="section-header">
-          <h2>Minha <span class="gradient-text">Jornada</span></h2>
-          <p>Minha trajetória de estudos e formação</p>
+          <h2><span data-i18n="journey_title">My</span> <span class="gradient-text" data-i18n="journey_span">Journey</span></h2>
+          <p data-i18n="journey_subtitle">My path of studies and training</p>
         </div>
         
         <div class="experience-grid">
           <!-- Trajetória -->
           <div class="experience-column">
-            <h3 class="experience-title">
+            <h3 class="experience-title" data-i18n="journey_dev_title">
               <i class="fas fa-code"></i>
-              Trajetória como Dev
+              Path as Dev
             </h3>
             
             <div class="timeline">
               <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                  <span class="timeline-date">2026 - Em andamento</span>
-                  <h4>Construção de SaaS</h4>
-                  <p class="timeline-company">Desenvolvimento Independente</p>
+                  <span class="timeline-date" data-i18n="journey_saas_date">2026 - Ongoing</span>
+                  <h4 data-i18n="journey_saas_h">SaaS Construction</h4>
+                  <p class="timeline-company" data-i18n="journey_saas_comp">Independent Development</p>
                   <ul class="timeline-list">
-                    <li>Desenvolvimento de arquiteturas escaláveis para SaaS</li>
-                    <li>Foco em monetização e experiência do usuário (UX)</li>
-                    <li>Integração de sistemas de pagamento e autenticação</li>
+                    <li data-i18n="journey_saas_li1">Scalable architecture development for SaaS</li>
+                    <li data-i18n="journey_saas_li2">Focus on monetization and user experience (UX)</li>
+                    <li data-i18n="journey_saas_li3">Payment and authentication system integration</li>
                   </ul>
                 </div>
               </div>
@@ -729,48 +728,21 @@
           
           <!-- Formação -->
           <div class="experience-column">
-            <h3 class="experience-title">
+            <h3 class="experience-title" data-i18n="journey_edu_title">
               <i class="fas fa-graduation-cap"></i>
-              Formação & Certificações
+              Training & Certifications
             </h3>
             
             <div class="timeline">
               <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                  <span class="timeline-date">2023 - 2025</span>
-                  <h4>Técnico em Desenvolvimento de Sistemas</h4>
-                  <p class="timeline-company">SENAI</p>
-                  <p class="timeline-description">Formação sólida em lógica de programação, banco de dados e desenvolvimento de software.</p>
+                  <span class="timeline-date" data-i18n="journey_senai_date">2023 - 2025</span>
+                  <h4 data-i18n="journey_senai_h">Systems Development Technician</h4>
+                  <p class="timeline-company" data-i18n="journey_senai_comp">SENAI</p>
+                  <p class="timeline-description" data-i18n="journey_senai_desc">Formação sólida em lógica de programação, banco de dados e desenvolvimento de software.</p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- O que procuro -->
-        <div class="looking-for">
-          <h3><i class="fas fa-search"></i> O que estou buscando</h3>
-          <div class="looking-for-grid">
-            <div class="looking-for-item">
-              <i class="fas fa-laptop-code"></i>
-              <h4>Vaga Front-end</h4>
-              <p>React, TypeScript, Vue.js ou Angular</p>
-            </div>
-            <div class="looking-for-item">
-              <i class="fas fa-building"></i>
-              <h4>Empresa que valoriza</h4>
-              <p>Qualidade, aprendizado e crescimento</p>
-            </div>
-            <div class="looking-for-item">
-              <i class="fas fa-globe"></i>
-              <h4>Modelo de trabalho</h4>
-              <p>Remoto, Híbrido ou Presencial em Joinville</p>
-            </div>
-            <div class="looking-for-item">
-              <i class="fas fa-handshake"></i>
-              <h4>Regime</h4>
-              <p>CLT ou PJ - Disponibilidade imediata</p>
             </div>
           </div>
         </div>
@@ -781,38 +753,38 @@
     <section class="contact section" id="contato">
       <div class="container">
         <div class="section-header">
-          <h2>Vamos <span class="gradient-text">Conversar?</span></h2>
-          <p>Estou sempre aberto a novas oportunidades e projetos interessantes</p>
+          <h2><span data-i18n="contact_title">Let's</span> <span class="gradient-text" data-i18n="contact_span">Talk?</span></h2>
+          <p data-i18n="contact_subtitle">I'm always open to new opportunities and interesting projects</p>
         </div>
         
         <div class="contact-content">
           <div class="contact-info">
-            <h3>Entre em Contato</h3>
-            <p class="contact-intro">
-              Está com uma vaga aberta? Gostou do meu perfil? 
-              Ficarei muito feliz em conversar sobre oportunidades 
-              ou apenas trocar uma ideia sobre tecnologia!
+            <h3 data-i18n="contact_heading">Get in Touch</h3>
+            <p class="contact-intro" data-i18n="contact_intro">
+              Have an open role? Like my profile? 
+              I'll be very happy to talk about opportunities 
+              or just chat about technology!
             </p>
             
             <div class="contact-details">
               <div class="contact-item">
                 <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
                 <div class="text">
-                  <h4>Localização</h4>
-                  <p>Joinville, SC - Brasil</p>
+                  <h4 data-i18n="contact_loc_label">Location</h4>
+                  <p data-i18n="contact_loc_value">Joinville, SC - Brazil</p>
                 </div>
               </div>
               <div class="contact-item">
                 <div class="icon"><i class="fas fa-envelope"></i></div>
                 <div class="text">
-                  <h4>Email</h4>
+                  <h4 data-i18n="contact_email_label">Email</h4>
                   <p>jonathanrk07@gmail.com</p>
                 </div>
               </div>
               <div class="contact-item">
                 <div class="icon"><i class="fas fa-phone"></i></div>
                 <div class="text">
-                  <h4>WhatsApp</h4>
+                  <h4 data-i18n="contact_whatsapp_label">WhatsApp</h4>
                   <p>+55 (47) 99979-0495</p>
                 </div>
               </div>
@@ -824,7 +796,8 @@
                 target="_blank"
                 rel="noopener"
                 aria-label="LinkedIn"
-                title="LinkedIn - Conecte comigo"
+                data-i18n-title="contact_social_linkedin"
+                title="LinkedIn - Connect with me"
               >
                 <i class="fab fa-linkedin-in"></i>
               </a>
@@ -833,7 +806,8 @@
                 target="_blank"
                 rel="noopener"
                 aria-label="GitHub"
-                title="GitHub - Veja meu código"
+                data-i18n-title="contact_social_github"
+                title="GitHub - See my code"
               >
                 <i class="fab fa-github"></i>
               </a>
@@ -845,50 +819,54 @@
             id="contactForm"
             onsubmit="return enviarWhatsApp(event)"
           >
-            <h3 class="form-title">Envie uma mensagem</h3>
+            <h3 class="form-title" data-i18n="contact_form_title">Send a message</h3>
             <div class="form-group">
-              <label for="name">Nome Completo</label>
+              <label for="name" data-i18n="contact_form_name_label">Full Name</label>
               <input
                 type="text"
                 id="name"
                 name="name"
-                placeholder="Seu nome"
+                data-i18n-placeholder="contact_form_name"
+                placeholder="Your name"
                 required
               />
             </div>
             <div class="form-group">
-              <label for="email">Email Corporativo</label>
+              <label for="email" data-i18n="contact_form_email_label">Email</label>
               <input
                 type="email"
                 id="email"
                 name="email"
-                placeholder="seu@empresa.com"
+                data-i18n-placeholder="contact_form_email"
+                placeholder="you@company.com"
                 required
               />
             </div>
             <div class="form-group">
-              <label for="assunto">Assunto</label>
+              <label for="assunto" data-i18n="contact_form_subject_label">Subject</label>
               <input
                 type="text"
                 id="assunto"
                 name="assunto"
-                placeholder="Ex: Oportunidade de Trabalho, Dúvidas, Networking..."
+                data-i18n-placeholder="contact_form_subject"
+                placeholder="Ex: Job Opportunity, Questions, Networking..."
                 required
               />
             </div>
             <div class="form-group">
-              <label for="message">Mensagem</label>
+              <label for="message" data-i18n="contact_form_msg_label">Message</label>
               <textarea
                 id="message"
                 name="message"
-                placeholder="Conte-me mais sobre a oportunidade ou projeto..."
+                data-i18n-placeholder="contact_form_msg"
+                placeholder="Tell me more about the opportunity or project..."
                 rows="5"
                 required
               ></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contact_form_btn">
               <i class="fab fa-whatsapp"></i>
-              Enviar via WhatsApp
+              Send via WhatsApp
             </button>
           </form>
         </div>
@@ -900,30 +878,28 @@
       <div class="container">
         <div class="footer-content">
           <div class="footer-about">
-            <h3>Jonathan RK</h3>
-            <p>
-              Desenvolvedor Front-end apaixonado por criar interfaces 
-              modernas e performáticas. Sempre em busca de novos desafios 
-              e oportunidades para crescer.
+            <h3 data-no-i18n>Jonathan RK</h3>
+            <p data-i18n="footer_desc">
+              Full-stack Developer passionate about creating modern and performant interfaces integrated with robust back-ends. Always seeking new challenges and opportunities to grow.
             </p>
             <p class="footer-status">
               <i class="fas fa-circle" style="color: #10b981; font-size: 8px;"></i>
-              Aberto a oportunidades
+              <span data-i18n="hero_badge">Open to opportunities</span>
             </p>
           </div>
           <div class="footer-links">
-            <h3>Links Rápidos</h3>
+            <h3 data-i18n="footer_quick_links">Quick Links</h3>
             <ul>
-              <li><a href="#home">Início</a></li>
-              <li><a href="#about">Sobre</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#portfolio">Projetos</a></li>
-              <li><a href="#experience">Experiência</a></li>
-              <li><a href="#contato">Contato</a></li>
+              <li><a href="#home" data-i18n="nav_home">Home</a></li>
+              <li><a href="#about" data-i18n="nav_about">About</a></li>
+              <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+              <li><a href="#portfolio" data-i18n="nav_portfolio">Projects</a></li>
+              <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+              <li><a href="#contato" data-i18n="nav_contact">Contact</a></li>
             </ul>
           </div>
           <div class="footer-services">
-            <h3>Principais Skills</h3>
+            <h3 data-i18n="footer_skills">Main Skills</h3>
             <ul>
               <li><a href="#skills">React & TypeScript</a></li>
               <li><a href="#skills">JavaScript ES6+</a></li>
@@ -933,7 +909,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2026 Jonathan Redmerski Kalinoski.</p>
+          <p data-i18n="footer_copy">&copy; 2026 Jonathan Redmerski Kalinoski. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -942,7 +918,8 @@
     <a
       href="https://wa.me/554799790495?text=Oi%20Jonathan!%20Vi%20seu%20portfólio%20e%20gostaria%20de%20conversar."
       class="whatsapp-btn"
-      title="Fale comigo no WhatsApp"
+      data-i18n-title="whatsapp_float_title"
+      title="Talk to me on WhatsApp"
       target="_blank"
       rel="noopener"
     >
@@ -950,7 +927,7 @@
     </a>
 
     <!-- Back to Top Button -->
-    <a href="#" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <a href="#" class="back-to-top" id="backToTop" data-i18n-title="back_to_top" aria-label="Back to top">
       <i class="fas fa-arrow-up"></i>
     </a>
 
