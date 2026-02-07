@@ -65,6 +65,8 @@ const translations = {
     saas_ordemo_desc: "A complete scheduling and management system for service providers. Focus on automation, ease of use, and premium experience.",
     saas_chamou_desc: "Modern platform for connection and service calls, optimized for performance and technical scalability to connect companies with freelancers.",
     saas_btn_view: "View Project",
+    saas_btn_case: "Case Study",
+
 
     // Portfolio
     portfolio_title: "Studies",
@@ -190,6 +192,8 @@ const translations = {
     saas_ordemo_desc: "Um sistema completo de agendamento e gestão para prestadores de serviços. Foco em automação, facilidade de uso e experiência premium.",
     saas_chamou_desc: "Plataforma moderna de conexão e chamadas de serviços, otimizada para performance e escalabilidade técnica para conectar empresas com freelancers.",
     saas_btn_view: "Ver Projeto",
+    saas_btn_case: "Estudo de Caso",
+
 
     // Portfolio
     portfolio_title: "Estudos",
