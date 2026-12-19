@@ -1,0 +1,51 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+.header[data-scrolled="true"] { border-bottom-color: var(--border); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+.inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: 72px; }
+
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); font-weight: 600; }
+.mark {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px;
+  background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-weight: 700;
+  transition: rotate var(--dur-base) var(--ease-out, ease), scale var(--dur-base) var(--ease-out, ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand:hover .mark { rotate: -8deg; scale: 1.08; }
+}
+
+.links { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+.link {
+  position: relative; display: inline-flex; align-items: center; min-height: var(--tap);
+  padding: 0 14px; border-radius: var(--radius-btn);
+  font-size: var(--fs-small); font-weight: 500; color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.link:hover { color: var(--text); background: var(--surface-2); }
+.link[aria-current="true"] { color: var(--text); }
+.link[aria-current="true"]::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px;
+  border-radius: 2px; background: var(--accent);
+}
+
+.actions { display: flex; align-items: center; gap: var(--space-2); }
+.iconButton {
+  display: grid; place-items: center; width: var(--tap); height: var(--tap);
+  border: 1px solid var(--border); border-radius: var(--radius-btn); background: transparent;
+  color: var(--text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease);
+}
+.iconButton:hover { background: var(--surface-2); }
+.menuButton { display: none; }
+
+@media (max-width: 900px) {
+  .nav, .hideMobile { display: none; }
+  .menuButton { display: grid; }
+  .inner { min-height: 64px; }
+}

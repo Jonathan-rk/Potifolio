@@ -1,0 +1,15 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.success { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
+.warning { color: var(--warning); background: color-mix(in srgb, var(--warning) 12%, transparent); }
+.success .dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 25%, transparent); }

@@ -1,0 +1,44 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-6);
+  padding: clamp(32px, 6vw, 80px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-block);
+  box-shadow: var(--e1);
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 55%),
+    var(--surface);
+}
+.title { font-size: var(--fs-h1); line-height: 1.05; max-width: 16ch; }
+.lead { color: var(--text-muted); font-size: var(--fs-body-l); }
+.emailRow { max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.email {
+  display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem); font-weight: 600; letter-spacing: -0.01em;
+  text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 6px;
+  transition: text-decoration-color var(--dur-fast) var(--ease);
+}
+.email:hover { text-decoration-color: var(--accent); }
+
+.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); width: 100%; list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.channel {
+  display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--bg);
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.channel:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.channel > span:not(.visually-hidden) { display: grid; flex: 1; line-height: 1.3; }
+.channel strong { font-size: var(--fs-small); }
+.detail { color: var(--text-muted); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.arrow { color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .channels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .panel { padding: var(--space-6) var(--space-4); }
+  .email { font-size: 1rem; gap: var(--space-2); }
+}

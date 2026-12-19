@@ -1,0 +1,12 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+.text { display: grid; gap: var(--space-3); max-width: 640px; }
+.title { font-size: var(--fs-h1); line-height: 1.05; }
+.lead { color: var(--text-muted); font-size: var(--fs-body-l); }
+.aside { min-width: 0; max-width: 100%; }

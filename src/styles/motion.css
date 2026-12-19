@@ -1,0 +1,55 @@
+/* Motion — entrance and scroll animations.
+   Everything here sits behind prefers-reduced-motion: no-preference, so people who
+   asked their system for less motion get the static page. Reveal uses the individual
+   `translate`/`scale` properties, so it never fights a component's own hover `transform`. */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-reveal: 800ms;
+  --reveal-step: 90ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Scroll reveal ---------- */
+  .reveal-ready [data-reveal]:not(.is-revealed) { opacity: 0; }
+  .reveal-ready [data-reveal].is-revealed {
+    animation: var(--dur-reveal) var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-i, 0) * var(--reveal-step));
+  }
+  .reveal-ready [data-reveal="up"].is-revealed { animation-name: reveal-up; }
+  .reveal-ready [data-reveal="scale"].is-revealed { animation-name: reveal-scale; }
+  .reveal-ready [data-reveal="fade"].is-revealed { animation-name: reveal-fade; }
+
+  /* ---------- Hero entrance ---------- */
+  .enter { animation: enter 900ms var(--ease-out) backwards; }
+  .enter-2 { animation-delay: 120ms; }
+  .enter-3 { animation-delay: 240ms; }
+  .enter-4 { animation-delay: 360ms; }
+  .enter-5 { animation-delay: 480ms; }
+  .enter-photo { animation: enter-photo 1200ms var(--ease-out) 200ms backwards; }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes reveal-scale {
+  from { opacity: 0; scale: 0.96; translate: 0 24px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes enter {
+  from { opacity: 0; translate: 0 24px; filter: blur(6px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+@keyframes enter-photo {
+  from { opacity: 0; clip-path: inset(12% 12% 12% 12% round 24px); scale: 1.06; }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 0); scale: 1; }
+}
+
+@media print {
+  [data-reveal], .enter, .enter-photo { opacity: 1 !important; animation: none !important; }
+}

@@ -1,0 +1,36 @@
+.avatar {
+  position: relative; flex: none;
+  width: 64px; height: 64px; padding: 0;
+  border: 2px solid var(--accent); border-radius: 50%;
+  background: var(--surface-2); cursor: zoom-in;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  transition: scale var(--dur-fast) var(--ease);
+}
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.avatar:active { scale: 0.96; }
+.zoom {
+  position: absolute; right: -2px; bottom: -2px;
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); border: 2px solid var(--bg);
+}
+
+.dialog {
+  width: min(92vw, 440px); max-height: 88dvh; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-block);
+  background: var(--surface); color: var(--text); box-shadow: var(--e3); overflow: hidden;
+}
+.dialog::backdrop { background: rgb(0 0 0 / 0.72); backdrop-filter: blur(6px); }
+.full { width: 100%; height: auto; max-height: 88dvh; object-fit: cover; aspect-ratio: 4 / 5; }
+.close {
+  position: absolute; top: var(--space-3); right: var(--space-3);
+  display: grid; place-items: center; width: var(--tap); height: var(--tap);
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: rgb(12 13 16 / 0.6); color: #fff; backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: pop 320ms var(--ease-out, ease) both; }
+  .dialog[open]::backdrop { animation: fade 240ms ease both; }
+}
+@keyframes pop { from { opacity: 0; scale: 0.92; translate: 0 12px; } }
+@keyframes fade { from { opacity: 0; } }
